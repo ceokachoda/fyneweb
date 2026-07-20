@@ -89,110 +89,6 @@ export default function Home() {
     handleSendDirect(promptText);
   };
 
-  // Syllabus Tracker state
-  const [activeTrackerTab, setActiveTrackerTab] = useState("mcs");
-  const [checkedTopics, setCheckedTopics] = useState([]);
-
-  const trackerData = {
-    mcs: [
-      { id: "mcs-1", title: "Meghalaya Geography & Land Tenure", desc: "Understand regional topography, forest patterns, and MPSC-specific land laws." },
-      { id: "mcs-2", title: "CSAT Quantitative Aptitude", desc: "Learn quick mental calculations, ratios, and time-management shortcuts." },
-      { id: "mcs-3", title: "Indian Constitution & Polity", desc: "Master Articles, local governance, and district council administration." },
-      { id: "mcs-4", title: "Mains Answer Writing & Evaluation", desc: "Practice weekly essay topics and obtain feedback within 48 hours." },
-    ],
-    neet: [
-      { id: "neet-1", title: "NCERT Cell Biology & Genetics", desc: "Core botany and zoology theories, cell cycles, and DNA replication rules." },
-      { id: "neet-2", title: "Mechanics & Wave Optics", desc: "Solve kinematics equations, light diffraction, and interference patterns." },
-      { id: "neet-3", title: "Organic Reaction Mechanisms", desc: "Understand electrophilic additions, nucleophilic substitutions, and hydrocarbons." },
-      { id: "neet-4", title: "Botany Plant Physiology", desc: "Master photosynthesis cycles, respiration, hormones, and mineral nutrition." },
-    ],
-    ssc: [
-      { id: "ssc-1", title: "Simplification & Digital Sum", desc: "Shortcuts to calculate large arithmetic sums within 10 seconds." },
-      { id: "ssc-2", title: "Coding-Decoding & Venn Diagrams", desc: "Logical mapping, blood relations, and non-verbal reasoning patterns." },
-      { id: "ssc-3", title: "English Error Detection", desc: "Spot grammatical mistakes, modifiers, and idiomatic errors easily." },
-      { id: "ssc-4", title: "General Science & Static GK", desc: "Quick revision points covering general history, geography, and physics." },
-    ]
-  };
-
-  const toggleTopic = (topicId) => {
-    if (checkedTopics.includes(topicId)) {
-      setCheckedTopics(checkedTopics.filter(id => id !== topicId));
-    } else {
-      setCheckedTopics([...checkedTopics, topicId]);
-    }
-  };
-
-  const resetTracker = () => {
-    const currentTopicIds = trackerData[activeTrackerTab].map(t => t.id);
-    setCheckedTopics(checkedTopics.filter(id => !currentTopicIds.includes(id)));
-  };
-
-  const currentTabTopics = trackerData[activeTrackerTab];
-  const currentCompletedCount = currentTabTopics.filter(t => checkedTopics.includes(t.id)).length;
-  const progressPercentage = Math.round((currentCompletedCount / currentTabTopics.length) * 100);
-  const isTrackerComplete = currentCompletedCount === currentTabTopics.length;
-
-  // --- DAILY QUIZ STATE & DATA ---
-  const [activeQuizTab, setActiveQuizTab] = useState("neet");
-  const [selectedQuizAnswers, setSelectedQuizAnswers] = useState({}); // { exam: index }
-  const [quizScore, setQuizScore] = useState(0);
-  const [submittedQuizzes, setSubmittedQuizzes] = useState([]); // Array of exams submitted
-
-  const quizData = {
-    neet: {
-      tag: "Medical Entrance (Biology)",
-      question: "Which of the following stages of mitosis is characterized by the alignment of chromosomes at the equatorial plate of the dividing cell?",
-      options: [
-        { text: "Prophase", isCorrect: false },
-        { text: "Metaphase", isCorrect: true },
-        { text: "Anaphase", isCorrect: false },
-        { text: "Telophase", isCorrect: false }
-      ],
-      explanation: "During Metaphase, the spindle fibers attach to the kinetochores of chromosomes, and chromosomes are aligned along the metaphase plate (equatorial plate) at the center of the cell. This is a classic [Easy] difficulty question direct from NCERT Biology."
-    },
-    mcs: {
-      tag: "Civil Services (Meghalaya GK)",
-      question: "Under the Sixth Schedule of the Constitution of India, which body governs local administrative and customary affairs in the Khasi Hills region of Meghalaya?",
-      options: [
-        { text: "Meghalaya Legislative Assembly", isCorrect: false },
-        { text: "Khasi Hills Autonomous District Council (KHADC)", isCorrect: true },
-        { text: "Shillong Municipal Board", isCorrect: false },
-        { text: "State Border Commission", isCorrect: false }
-      ],
-      explanation: "The Khasi Hills Autonomous District Council (KHADC) is a constitutional body established under the Sixth Schedule of the Constitution to administer and protect tribal lands, customs, and laws in the Khasi Hills districts. This constitutes a high-yield topic in MPSC/MCS state-specific governance modules."
-    },
-    ssc: {
-      tag: "Government Exams (Aptitude)",
-      question: "A merchant buys a book for ₹80 and marks it up by 25%. He then sells it at a discount of 10%. What is his overall gain percentage?",
-      options: [
-        { text: "15%", isCorrect: false },
-        { text: "12.5%", isCorrect: true },
-        { text: "10%", isCorrect: false },
-        { text: "18%", isCorrect: false }
-      ],
-      explanation: "Cost Price = ₹80. Marked Price = 80 * 1.25 = ₹100. Selling Price after 10% discount = 100 * 0.90 = ₹90. Gain = ₹90 - ₹80 = ₹10. Gain % = (10 / 80) * 100 = 12.5%. Shortcut Trick: Use successive percentage change formula: (+25) + (-10) + (25 * -10)/100 = 15 - 2.5 = 12.5%."
-    }
-  };
-
-  const handleSelectQuizAnswer = (exam, optionIndex) => {
-    if (submittedQuizzes.includes(exam)) return;
-    setSelectedQuizAnswers({
-      ...selectedQuizAnswers,
-      [exam]: optionIndex
-    });
-  };
-
-  const handleSubmitQuiz = (exam) => {
-    const selectedIdx = selectedQuizAnswers[exam];
-    if (submittedQuizzes.includes(exam) || selectedIdx === undefined) return;
-    
-    const isCorrect = quizData[exam].options[selectedIdx].isCorrect;
-    if (isCorrect) {
-      setQuizScore(prev => prev + 1);
-    }
-    setSubmittedQuizzes([...submittedQuizzes, exam]);
-  };
-
   // Testimonials Carousel state
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const testimonials = [
@@ -305,56 +201,116 @@ export default function Home() {
         <div className="hero-glow-2"></div>
       </div>
 
-      {/* 1. HERO SECTION */}
-      <section className="hero-section" style={{ position: "relative", zIndex: 1 }}>
-        <div className="container hero-grid">
-          <div className="hero-content reveal active">
-            <span className="hero-badge" style={{ animation: "pulse-ring 3s infinite" }}>
-              <Sparkles size={16} /> Beyond Academics
-            </span>
-            <h1>Redefining Competitive Exam Preparation</h1>
-            <p>
-              Unlock your potential with premium coaching for <strong>MCS</strong>, <strong>SSC</strong>, and <strong>NEET</strong>. Get structured daily practice, expert syllabus coverage, and your personal AI study companion.
-            </p>
-            <div className="hero-ctas">
-              <Link href="/courses" className="btn btn-primary">
-                Explore Courses <ArrowRight size={18} />
-              </Link>
-              <Link href="/contact" className="btn btn-outline">
-                Get Free Counseling
-              </Link>
-            </div>
-            
-            {/* Trust stats */}
-            <div className="hero-stats">
-              <div className="stat-item">
-                <span className="stat-number">94%</span>
-                <span className="stat-label">Success Rate</span>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat-item">
-                <span className="stat-number">500+</span>
-                <span className="stat-label">Aspirants Trained</span>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat-item">
-                <span className="stat-number">100k+</span>
-                <span className="stat-label">Practice Questions</span>
-              </div>
-            </div>
+      {/* 1. HERO SECTION & BENTO DASHBOARD */}
+      <section className="hero-section">
+        {/* Centered Hero Header */}
+        <div className="hero-section-centered">
+          <span className="hero-badge reveal-item delay-1">
+            <Sparkles size={16} /> Beyond Academics
+          </span>
+          <h1 className="reveal-item delay-2">Redefining Competitive Exam Preparation</h1>
+          <p className="reveal-item delay-3">
+            Unlock your potential with premium coaching for <strong>MCS</strong>, <strong>SSC</strong>, and <strong>NEET</strong>. Get structured daily practice, expert syllabus coverage, and your personal AI study companion.
+          </p>
+          <div className="hero-ctas-centered reveal-item delay-4">
+            <Link href="/courses" className="btn btn-primary">
+              Explore Courses <ArrowRight size={18} />
+            </Link>
+            <Link href="/contact" className="btn btn-outline">
+              Get Free Counseling
+            </Link>
           </div>
           
-          {/* Hero graphic mockup (Chat Widget with Glow Status and Entry Animations) */}
-          <div className="hero-graphic reveal active">
-            <div className="sian-chat-mockup hover-glow" style={{ border: "1px solid rgba(37,99,235,0.15)" }}>
-              <div className="chat-header">
-                <div className="avatar-glow">S</div>
+          {/* Trust stats centered pill bar */}
+          <div className="hero-stats-centered reveal-item delay-5">
+            <div className="stat-item-centered">
+              <span className="stat-number-centered">94%</span>
+              <span className="stat-label-centered">Success Rate</span>
+            </div>
+            <div className="stat-divider-centered"></div>
+            <div className="stat-item-centered">
+              <span className="stat-number-centered">500+</span>
+              <span className="stat-label-centered">Aspirants Trained</span>
+            </div>
+            <div className="stat-divider-centered"></div>
+            <div className="stat-item-centered">
+              <span className="stat-number-centered">100k+</span>
+              <span className="stat-label-centered">Practice Questions</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bento Grid Dashboard */}
+        <div className="bento-dashboard reveal-item delay-4">
+          
+          {/* Left Column: SIAN AI Description & Value Proposition */}
+          <div className="bento-card sian-explanation-card hover-glow">
+            <div className="teaser-badge">
+              <Sparkles size={14} /> Fynestudy Smart Core
+            </div>
+            <h2>Your Personal 24/7 <span className="highlight-text">AI Tutor & Study Companion</span></h2>
+            <p className="teaser-subtitle">
+              SIAN is custom-built to help competitive exam aspirants master their syllabi, practice questions, and clarify complex concepts instantly.
+            </p>
+            
+            <div className="explanation-features">
+              <div className="exp-feature-item">
+                <div className="exp-icon-wrapper theme-cyan">
+                  <BookOpen size={18} />
+                </div>
                 <div>
-                  <h4>SIAN &bull; AI Companion</h4>
-                  <p className="status">Online &bull; Ready to tutor</p>
+                  <h4>Syllabus Deep Dives</h4>
+                  <p>Get instant, simplified breakdowns of local Meghalaya GK, MCS polity, and complex NEET/SSC topics.</p>
                 </div>
               </div>
-              <div className="chat-body" ref={chatBodyRef}>
+
+              <div className="exp-feature-item">
+                <div className="exp-icon-wrapper theme-indigo">
+                  <Award size={18} />
+                </div>
+                <div>
+                  <h4>High-Yield Math Shortcuts</h4>
+                  <p>Master fast quantitative tricks, digital sum calculation shortcuts, and CSAT reasoning hacks.</p>
+                </div>
+              </div>
+
+              <div className="exp-feature-item">
+                <div className="exp-icon-wrapper theme-purple">
+                  <CheckCircle2 size={18} />
+                </div>
+                <div>
+                  <h4>Interactive Practice & Drills</h4>
+                  <p>Solve doubt-clearing follow-ups and review questions matching the latest NTA and regional exam standards.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="explanation-footer-link">
+              <Link href="/sian" className="btn btn-secondary teaser-cta w-full">
+                Launch Fullscreen Mode <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Live SIAN AI Chatbox */}
+          <div className="bento-card sian-homepage-chat-card hover-glow">
+            {/* SIAN Chat Widget */}
+            <div className="sian-chat-mockup" style={{ animation: "none", width: "100%", maxWidth: "100%", height: "100%", borderRadius: 0, border: "none", boxShadow: "none", display: "flex", flexDirection: "column" }}>
+              <div className="chat-header" style={{ position: "relative" }}>
+                <div className="mock-window-controls">
+                  <span className="dot dot-red"></span>
+                  <span className="dot dot-yellow"></span>
+                  <span className="dot dot-green"></span>
+                </div>
+                <div className="chat-header-center" style={{ display: "flex", alignItems: "center", gap: "0.85rem", width: "100%", justifyContent: "center" }}>
+                  <div className="avatar-glow">S</div>
+                  <div style={{ textAlign: "left" }}>
+                    <h4 style={{ margin: 0 }}>SIAN &bull; AI Study Companion</h4>
+                    <p className="status" style={{ margin: 0 }}>Online &bull; Ready to tutor</p>
+                  </div>
+                </div>
+              </div>
+              <div className="chat-body" ref={chatBodyRef} style={{ minHeight: "300px", flex: 1 }}>
                 {messages.map((msg, index) => (
                   <div className={`chat-msg ${msg.sender === "bot" ? "bot" : "user"}`} key={index}>
                     <p>{msg.text}</p>
@@ -370,7 +326,7 @@ export default function Home() {
               </div>
 
               {/* Chat Quick Start Prompts */}
-              <div className="chat-prompts-container">
+              <div className="chat-prompts-container" style={{ padding: "0.75rem 1.25rem", background: "rgba(248, 250, 252, 0.8)", borderTop: "1px solid rgba(15, 23, 42, 0.05)", display: "flex", gap: "0.5rem" }}>
                 <button 
                   type="button" 
                   className="chat-prompt-pill" 
@@ -412,253 +368,7 @@ export default function Home() {
               </form>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 2. WHY CHOOSE FYNESTUDY PILLARS */}
-      <section className="features-section reveal">
-        <div className="container">
-          <div className="section-header">
-            <h2>Our Core Pedagogy</h2>
-            <p>We build our curriculum around three pillars designed to bring out peak student performance.</p>
-          </div>
-          
-          <div className="grid-3">
-            <div className="card feature-card hover-glow">
-              <div className="feature-icon-wrapper">
-                <ClipboardList size={28} />
-              </div>
-              <h3>Structured Daily Practice</h3>
-              <p>
-                Consistency beats cramming. Our students engage in daily assessment quizzes that reinforce lecture topics, helping you retain information and gauge weaknesses.
-              </p>
-            </div>
-            
-            <div className="card feature-card hover-glow">
-              <div className="feature-icon-wrapper">
-                <BookOpen size={28} />
-              </div>
-              <h3>Syllabus Transparency</h3>
-              <p>
-                No guesswork. We break down the complex MCS, NEET, and SSC guidelines into trackable, bite-sized tasks so you always know what to study next.
-              </p>
-            </div>
-            
-            <div className="card feature-card hover-glow">
-              <div className="feature-icon-wrapper">
-                <Sparkles size={28} />
-              </div>
-              <h3>SIAN AI Assistant</h3>
-              <p>
-                An interactive AI companion trained on competitive syllabi. Get instant answers to complex equations, history timelines, or polity sections, 24/7.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* NEW SECTION: INTERACTIVE SYLLABUS PROGRESS TRACKER WIDGET */}
-      <section className="tracker-section reveal">
-        <div className="container tracker-grid">
-          <div>
-            <span className="badge badge-primary">Interactive Demo</span>
-            <h2>Syllabus Transparency In Action</h2>
-            <p style={{ color: "var(--text-medium)", marginBottom: "1.5rem" }}>
-              Don't study blindly. Our LMS breaks down the massive civil services, medical, and banking syllabi into small, checkbox goals. Toggle the subjects below to experience our curriculum tracker.
-            </p>
-
-            <div className="tracker-tabs">
-              <button 
-                className={`tracker-tab-btn ${activeTrackerTab === "mcs" ? "active" : ""}`}
-                onClick={() => { setActiveTrackerTab("mcs"); }}
-              >
-                MCS Prep
-              </button>
-              <button 
-                className={`tracker-tab-btn ${activeTrackerTab === "neet" ? "active" : ""}`}
-                onClick={() => { setActiveTrackerTab("neet"); }}
-              >
-                NEET Prep
-              </button>
-              <button 
-                className={`tracker-tab-btn ${activeTrackerTab === "ssc" ? "active" : ""}`}
-                onClick={() => { setActiveTrackerTab("ssc"); }}
-              >
-                SSC Coaching
-              </button>
-            </div>
-
-            <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-              <button onClick={resetTracker} className="btn btn-outline" style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
-                Reset Current Tracker
-              </button>
-              <span style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
-                Checked: <strong>{currentCompletedCount} of {currentTabTopics.length}</strong> topics
-              </span>
-            </div>
-          </div>
-
-          <div className="card tracker-widget-card hover-glow" style={{ minHeight: "360px", display: "flex", flexDirection: "column" }}>
-            {isTrackerComplete && (
-              <div className="tracker-completion-overlay">
-                <div className="celebration-icon-wrapper">
-                  <CheckCircle size={48} />
-                </div>
-                <h3>100% Mastered!</h3>
-                <p>This is how Fynestudy helps you track, review, and complete your exam syllabus methodically.</p>
-                <button onClick={resetTracker} className="btn btn-primary" style={{ padding: "0.6rem 1.25rem", fontSize: "0.9rem" }}>
-                  Try Again
-                </button>
-              </div>
-            )}
-
-            <div className="tracker-progress-wrapper">
-              <div className="tracker-progress-header">
-                <span>{activeTrackerTab.toUpperCase()} Progress</span>
-                <span className="text-accent">{progressPercentage}%</span>
-              </div>
-              <div className="tracker-progress-bar-bg">
-                <div 
-                  className="tracker-progress-bar-fill" 
-                  style={{ width: `${progressPercentage}%` }}
-                ></div>
-              </div>
-            </div>
-
-            <div className="tracker-checklist">
-              {currentTabTopics.map((topic) => {
-                const isChecked = checkedTopics.includes(topic.id);
-                return (
-                  <div 
-                    key={topic.id} 
-                    className={`tracker-checklist-item ${isChecked ? "checked" : ""}`}
-                    onClick={() => toggleTopic(topic.id)}
-                  >
-                    <div className="tracker-checkbox">
-                      {isChecked && <CheckCircle size={14} style={{ strokeWidth: 3 }} />}
-                    </div>
-                    <div className="tracker-item-text">
-                      <h4>{topic.title}</h4>
-                      <p>{topic.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* NEW SECTION: DAILY PRACTICE MINI-QUIZ WIDGET */}
-      <section className="quiz-section reveal">
-        <div className="container">
-          <div className="section-header">
-            <span className="badge badge-primary">Active Learning</span>
-            <h2>Test Your Knowledge</h2>
-            <p>Consistency is key to clearing competitive exams. Try our daily micro-quiz challenge below.</p>
-          </div>
-
-          <div className="card quiz-container-card hover-glow">
-            {/* Quiz Navigation Tabs */}
-            <div className="quiz-tabs">
-              <button 
-                className={`quiz-tab-btn ${activeQuizTab === "neet" ? "active" : ""}`}
-                onClick={() => setActiveQuizTab("neet")}
-              >
-                NEET Challenge
-              </button>
-              <button 
-                className={`quiz-tab-btn ${activeQuizTab === "mcs" ? "active" : ""}`}
-                onClick={() => setActiveQuizTab("mcs")}
-              >
-                MCS Challenge
-              </button>
-              <button 
-                className={`quiz-tab-btn ${activeQuizTab === "ssc" ? "active" : ""}`}
-                onClick={() => setActiveQuizTab("ssc")}
-              >
-                SSC Challenge
-              </button>
-            </div>
-
-            {/* Quiz Question Box */}
-            <div className="quiz-question-box">
-              <span className="quiz-tag">{quizData[activeQuizTab].tag}</span>
-              <h3>{quizData[activeQuizTab].question}</h3>
-            </div>
-
-            {/* Quiz Options List */}
-            <div className="quiz-options-list">
-              {quizData[activeQuizTab].options.map((option, optIdx) => {
-                const isSelected = selectedQuizAnswers[activeQuizTab] === optIdx;
-                const isSubmitted = submittedQuizzes.includes(activeQuizTab);
-                
-                let evalClass = "";
-                if (isSubmitted) {
-                  if (option.isCorrect) {
-                    evalClass = "correct-eval";
-                  } else if (isSelected) {
-                    evalClass = "incorrect-eval";
-                  }
-                } else if (isSelected) {
-                  evalClass = "selected";
-                }
-
-                const letter = String.fromCharCode(65 + optIdx); // A, B, C, D
-
-                return (
-                  <button
-                    key={optIdx}
-                    className={`quiz-option-button ${evalClass}`}
-                    onClick={() => handleSelectQuizAnswer(activeQuizTab, optIdx)}
-                    disabled={isSubmitted}
-                  >
-                    <span>
-                      <span className="quiz-option-letter">{letter}.</span> {option.text}
-                    </span>
-                    {isSubmitted && option.isCorrect && (
-                      <span className="text-accent" style={{ fontWeight: "700", color: "#22c55e" }}>✓ Correct</span>
-                    )}
-                    {isSubmitted && isSelected && !option.isCorrect && (
-                      <span className="text-accent" style={{ fontWeight: "700", color: "#ef4444" }}>✗ Incorrect</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Explanation box shown after submission */}
-            {submittedQuizzes.includes(activeQuizTab) && (
-              <div className={`quiz-feedback-box ${quizData[activeQuizTab].options[selectedQuizAnswers[activeQuizTab]].isCorrect ? "correct" : "incorrect"}`}>
-                <h4>
-                  {quizData[activeQuizTab].options[selectedQuizAnswers[activeQuizTab]].isCorrect ? "✓ Well Done! Correct Answer" : "✗ Incorrect Option Selected"}
-                </h4>
-                <p>{quizData[activeQuizTab].explanation}</p>
-              </div>
-            )}
-
-            {/* Quiz Footer Actions */}
-            <div className="quiz-footer">
-              <div className="quiz-stats">
-                Score: <span className="text-accent" style={{ fontSize: "1.1rem" }}>{quizScore}</span> / {submittedQuizzes.length} completed
-              </div>
-              <div>
-                {!submittedQuizzes.includes(activeQuizTab) ? (
-                  <button 
-                    className="btn btn-primary"
-                    disabled={selectedQuizAnswers[activeQuizTab] === undefined}
-                    onClick={() => handleSubmitQuiz(activeQuizTab)}
-                  >
-                    Submit Answer
-                  </button>
-                ) : (
-                  <span style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: "600" }}>
-                    ✓ Question Completed
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -672,8 +382,10 @@ export default function Home() {
           
           <div className="grid-3">
             {courses.map((course) => (
-              <div className="course-card hover-glow" key={course.id}>
+              <div className={`course-card course-card-${course.id} hover-glow`} key={course.id}>
                 <div className="course-card-image">
+                  <div className="header-grid-overlay"></div>
+                  <div className="header-orb"></div>
                   <div className="course-tag">{course.tag}</div>
                   <div className="course-badge-status">{course.status}</div>
                 </div>
@@ -688,7 +400,7 @@ export default function Home() {
                   <ul className="course-features">
                     {course.features.map((feat, idx) => (
                       <li key={idx}>
-                        <CheckCircle2 size={16} className="text-accent" />
+                        <CheckCircle2 size={16} />
                         <span>{feat}</span>
                       </li>
                     ))}

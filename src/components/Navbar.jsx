@@ -23,11 +23,23 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (showLiveBanner) {
+      document.body.classList.add("has-live-banner");
+    } else {
+      document.body.classList.remove("has-live-banner");
+    }
+    return () => {
+      document.body.classList.remove("has-live-banner");
+    };
+  }, [showLiveBanner]);
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Courses", path: "/courses" },
     { name: "Student App", path: "/app" },
+    { name: "SIAN AI", path: "/sian" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -65,7 +77,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <header className={`navbar-wrapper ${isScrolled ? "scrolled" : ""}`}>
+      <header className={`navbar-wrapper ${isScrolled ? "scrolled" : ""} ${!showLiveBanner ? "no-banner" : ""}`}>
         <div className="container navbar-container">
           <Link href="/" className="navbar-logo" onClick={() => setIsOpen(false)}>
             <img src="/logo.png" alt="Fynestudy Logo" className="logo-img" />

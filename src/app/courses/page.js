@@ -140,7 +140,7 @@ export default function CourseCatalog() {
 
                   <ul className="course-features" style={{ margin: "1rem 0", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                     {course.features.map((feat, idx) => (
-                      <li key={idx} style={{ display: "flex", gap: "0.6rem", fontSize: "0.9rem", color: "var(--text-dark)", alignItems: "flex-start" }}>
+                      <li key={idx} style={{ display: "flex", gap: "0.6rem", fontSize: "0.9rem", color: "var(--text-secondary)", alignItems: "flex-start" }}>
                         <CheckCircle2 size={16} className="text-accent" style={{ flexShrink: 0, marginTop: "2px" }} />
                         <span>{feat}</span>
                       </li>

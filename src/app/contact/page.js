@@ -105,7 +105,7 @@ export default function ContactPage() {
             {/* Travel Guide Column */}
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div className="card hover-glow" style={{ padding: "2rem", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <h3 style={{ fontSize: "1.4rem", marginBottom: "1.5rem", color: "var(--text-dark)" }}>Landmark & Access Guide</h3>
+                <h3 style={{ fontSize: "1.4rem", marginBottom: "1.5rem", color: "var(--text-primary)" }}>Landmark & Access Guide</h3>
                 
                 <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "1.25rem", margin: 0, padding: 0 }}>
                   <li style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
@@ -113,7 +113,7 @@ export default function ContactPage() {
                       <MapPin size={20} className="text-accent" />
                     </div>
                     <div>
-                      <h4 style={{ fontSize: "1rem", color: "var(--text-dark)", marginBottom: "0.25rem" }}>Where to Find Us</h4>
+                      <h4 style={{ fontSize: "1rem", color: "var(--text-primary)", marginBottom: "0.25rem" }}>Where to Find Us</h4>
                       <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--text-medium)" }}>Opposite State Assembly Building, Police Bazaar, Shillong, Meghalaya.</p>
                     </div>
                   </li>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                       <Clock size={20} className="text-accent" />
                     </div>
                     <div>
-                      <h4 style={{ fontSize: "1rem", color: "var(--text-dark)", marginBottom: "0.25rem" }}>Transit Options</h4>
+                      <h4 style={{ fontSize: "1rem", color: "var(--text-primary)", marginBottom: "0.25rem" }}>Transit Options</h4>
                       <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--text-medium)" }}>Located a 3-minute walking distance from local taxi stands. Readily accessible via all public transport.</p>
                     </div>
                   </li>
@@ -133,7 +133,7 @@ export default function ContactPage() {
                       <ShieldCheck size={20} className="text-accent" />
                     </div>
                     <div>
-                      <h4 style={{ fontSize: "1rem", color: "var(--text-dark)", marginBottom: "0.25rem" }}>Parking Availability</h4>
+                      <h4 style={{ fontSize: "1rem", color: "var(--text-primary)", marginBottom: "0.25rem" }}>Parking Availability</h4>
                       <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--text-medium)" }}>Designated two-wheeler spaces in front of the building. Paid four-wheeler public parking is located nearby.</p>
                     </div>
                   </li>
