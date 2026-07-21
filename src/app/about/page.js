@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Award, Users, BookOpen, Compass, ShieldCheck, HeartHandshake } from "lucide-react";
+import { Award, Users, BookOpen, Compass, ShieldCheck, HeartHandshake, Sparkles } from "lucide-react";
 
 export const metadata = {
   title: "About Us - Fynestudy | Beyond Academics",
@@ -14,6 +14,9 @@ export default function About() {
       <section className="about-hero">
         <div className="container">
           <div className="about-hero-content">
+            <span className="about-badge">
+              <Sparkles size={14} /> Our Mission
+            </span>
             <h1>Our Mission: Elevating Aspirants in Northeast India</h1>
             <p>
               Fynestudy is built in Meghalaya to empower candidates with the guidance, structure, and state-of-the-art tools needed to clear elite civil and medical entrance examinations.
@@ -32,36 +35,39 @@ export default function About() {
               For years, competitive exam coaching was centralized in a few tier-1 cities, forcing students from Meghalaya and Northeast India to either relocate at great expense or study without structured direction.
             </p>
             <p>
-              Fynestudy was created to solve this. We combine rigorous pedagogical practices—modeled after the country’s leading prep academies—with localized syllabus modules (such as state history, geography, and governance for MCS).
+              Fynestudy was created to solve this. We combine pedagogical excellence—modeled after the country’s leading prep academies—with localized syllabus modules (such as state history, geography, and governance for MCS).
             </p>
             <p>
               By offering daily structured tests, transparent progress mapping, and an advanced AI Study Companion (SIAN), we give every candidate the tools to compete on equal footing at a fraction of the cost.
             </p>
           </div>
-          <div className="story-stats-card card">
-            <h3>Our Educational Impact</h3>
-            <div className="story-stat-grid">
-              <div className="story-stat-item">
-                <Users size={32} className="text-accent" />
-                <div>
-                  <h4>500+</h4>
-                  <p>Students Mentored</p>
-                </div>
+          
+          <div className="about-impact-showcase">
+            <div className="impact-stat-card theme-indigo">
+              <div className="stat-card-header">
+                <Users size={24} />
+                <span className="stat-card-badge">Mentorship</span>
               </div>
-              <div className="story-stat-item">
-                <Award size={32} className="text-accent" />
-                <div>
-                  <h4>94%</h4>
-                  <p>Syllabus Coverage Accuracy</p>
-                </div>
+              <div className="stat-card-number">500+</div>
+              <div className="stat-card-label">Aspirants Mentored</div>
+            </div>
+            
+            <div className="impact-stat-card theme-teal">
+              <div className="stat-card-header">
+                <Award size={24} />
+                <span className="stat-card-badge">Quality</span>
               </div>
-              <div className="story-stat-item">
-                <BookOpen size={32} className="text-accent" />
-                <div>
-                  <h4>3+ Core Exams</h4>
-                  <p>MCS, SSC, NEET Packages</p>
-                </div>
+              <div className="stat-card-number">94%</div>
+              <div className="stat-card-label">Syllabus Accuracy</div>
+            </div>
+
+            <div className="impact-stat-card theme-amber">
+              <div className="stat-card-header">
+                <BookOpen size={24} />
+                <span className="stat-card-badge">Exams</span>
               </div>
+              <div className="stat-card-number">3+ Core</div>
+              <div className="stat-card-label">MCS, SSC, NEET Tracks</div>
             </div>
           </div>
         </div>
@@ -76,9 +82,9 @@ export default function About() {
           </div>
 
           <div className="grid-3">
-            <div className="card value-card">
+            <div className="value-card">
               <div className="value-icon">
-                <Compass size={28} />
+                <Compass size={26} />
               </div>
               <h3>Clarity & Direction</h3>
               <p>
@@ -86,9 +92,9 @@ export default function About() {
               </p>
             </div>
 
-            <div className="card value-card">
+            <div className="value-card">
               <div className="value-icon">
-                <ShieldCheck size={28} />
+                <ShieldCheck size={26} />
               </div>
               <h3>Rigorous Authenticity</h3>
               <p>
@@ -96,9 +102,9 @@ export default function About() {
               </p>
             </div>
 
-            <div className="card value-card">
+            <div className="value-card">
               <div className="value-icon">
-                <HeartHandshake size={28} />
+                <HeartHandshake size={26} />
               </div>
               <h3>Localized Support</h3>
               <p>

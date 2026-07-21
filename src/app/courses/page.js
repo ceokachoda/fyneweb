@@ -83,8 +83,8 @@ export default function CourseCatalog() {
       {/* 1. Header Hero */}
       <section className="catalog-header">
         <div className="container">
-          <span className="badge badge-primary" style={{ background: "rgba(255,255,255,0.15)", color: "#fff" }}>
-            <Sparkles size={14} style={{ display: "inline", marginRight: "4px", verticalAlign: "middle" }} /> Explore Our Batches
+          <span className="about-badge">
+            <Sparkles size={14} /> Explore Our Batches
           </span>
           <h1>Targeted Academic Programs</h1>
           <p>
@@ -125,54 +125,124 @@ export default function CourseCatalog() {
           </div>
 
           {/* Courses Listing Grid */}
-          <div className="grid-3 course-catalog-grid">
-            {filteredCourses.map((course) => (
-              <div key={course.id} className="course-card card card-glass hover-glow" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-                <div style={{ marginBottom: "1.5rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-                    <span className={`badge ${course.badgeColor}`}>{course.tag}</span>
-                    <span className="text-accent" style={{ fontSize: "0.85rem", fontWeight: "600" }}>{course.status}</span>
-                  </div>
-                  <h3 style={{ fontSize: "1.4rem", marginBottom: "0.75rem", lineHeight: "1.3" }}>{course.title}</h3>
-                  <p style={{ fontSize: "0.95rem", color: "var(--text-medium)", minHeight: "80px", marginBottom: "1.5rem" }}>
-                    {course.desc}
-                  </p>
-
-                  <ul className="course-features" style={{ margin: "1rem 0", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                    {course.features.map((feat, idx) => (
-                      <li key={idx} style={{ display: "flex", gap: "0.6rem", fontSize: "0.9rem", color: "var(--text-secondary)", alignItems: "flex-start" }}>
-                        <CheckCircle2 size={16} className="text-accent" style={{ flexShrink: 0, marginTop: "2px" }} />
+          {filteredCourses.length === 1 ? (
+            <div className="course-showcase-banner">
+              <div className="showcase-info-col">
+                <div className="showcase-header">
+                  <span className={`course-badge course-badge-${filteredCourses[0].id}`}>{filteredCourses[0].tag}</span>
+                  <span className="text-accent showcase-status">{filteredCourses[0].status}</span>
+                </div>
+                
+                <h2 className="showcase-title">{filteredCourses[0].title}</h2>
+                <p className="showcase-desc">{filteredCourses[0].desc}</p>
+                
+                <div className="showcase-features-container">
+                  <h4 className="features-title">What you'll learn & get:</h4>
+                  <ul className="showcase-features-list">
+                    {filteredCourses[0].features.map((feat, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2 size={16} />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-
-                <div style={{ marginTop: "auto" }}>
-                  {/* Detailed specs */}
-                  <div className="course-card-footer-stats">
+              </div>
+              
+              <div className="showcase-action-col">
+                <div className="showcase-specs-card">
+                  <div className="spec-item">
+                    <Clock size={16} />
                     <div>
-                      <Clock size={14} />
-                      <span>{course.duration}</span>
-                    </div>
-                    <div>
-                      <Users size={14} />
-                      <span>{course.batchSize}</span>
+                      <span className="label">Duration</span>
+                      <span className="value">{filteredCourses[0].duration}</span>
                     </div>
                   </div>
-
-                  <div className="course-card-actions" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "1.5rem" }}>
-                    <Link href={`/courses/${course.id}`} className="btn btn-outline" style={{ padding: "0.65rem 0.5rem", fontSize: "0.9rem", width: "100%", textAlign: "center" }}>
-                      Syllabus
-                    </Link>
-                    <Link href={`/contact?course=${course.id}`} className="btn btn-primary" style={{ padding: "0.65rem 0.5rem", fontSize: "0.9rem", width: "100%", textAlign: "center" }}>
-                      Enroll
-                    </Link>
+                  <div className="spec-item">
+                    <Users size={16} />
+                    <div>
+                      <span className="label">Class Size</span>
+                      <span className="value">{filteredCourses[0].batchSize}</span>
+                    </div>
+                  </div>
+                  <div className="spec-item">
+                    <Calendar size={16} />
+                    <div>
+                      <span className="label">Batch Timing</span>
+                      <span className="value">{filteredCourses[0].timing}</span>
+                    </div>
                   </div>
                 </div>
+
+                <div className="showcase-callout">
+                  <Sparkles size={16} className="text-accent" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <p>Includes complete digital access to <strong>SIAN AI Study Companion</strong> and customized mock analysis.</p>
+                </div>
+                
+                <div className="showcase-actions">
+                  <Link href={`/courses/${filteredCourses[0].id}`} className="btn btn-outline">
+                    View Syllabus
+                  </Link>
+                  <Link href={`/contact?course=${filteredCourses[0].id}`} className="btn btn-primary">
+                    Enroll in Batch
+                  </Link>
+                </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="grid-3 course-catalog-grid">
+              {filteredCourses.map((course) => (
+                <div 
+                  key={course.id} 
+                  className={`course-card course-card-${course.id} hover-glow`} 
+                  style={{ display: "flex", flexDirection: "column", height: "100%" }}
+                >
+                  <div style={{ marginBottom: "1.5rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
+                      <span className="course-badge">{course.tag}</span>
+                      <span className="text-accent" style={{ fontSize: "0.85rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.02em" }}>{course.status}</span>
+                    </div>
+                    <h3>{course.title}</h3>
+                    <p style={{ fontSize: "0.95rem", color: "var(--text-medium)", minHeight: "80px", marginBottom: "1.5rem" }}>
+                      {course.desc}
+                    </p>
+
+                    <ul className="course-features" style={{ margin: "1rem 0", display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                      {course.features.map((feat, idx) => (
+                        <li key={idx} style={{ display: "flex", gap: "0.8rem", fontSize: "0.9rem", color: "var(--text-secondary)", alignItems: "flex-start" }}>
+                          <CheckCircle2 size={16} />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div style={{ marginTop: "auto" }}>
+                    {/* Detailed specs */}
+                    <div className="course-card-footer-stats">
+                      <div>
+                        <Clock size={14} />
+                        <span>{course.duration}</span>
+                      </div>
+                      <div>
+                        <Users size={14} />
+                        <span>{course.batchSize}</span>
+                      </div>
+                    </div>
+
+                    <div className="course-card-actions" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "1.5rem" }}>
+                      <Link href={`/courses/${course.id}`} className="btn btn-outline" style={{ padding: "0.65rem 0.5rem", fontSize: "0.9rem", width: "100%", textAlign: "center" }}>
+                        Syllabus
+                      </Link>
+                      <Link href={`/contact?course=${course.id}`} className="btn btn-primary" style={{ padding: "0.65rem 0.5rem", fontSize: "0.9rem", width: "100%", textAlign: "center" }}>
+                        Enroll
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Catalog Bottom Help banner */}
           <div className="card-glass hover-glow" style={{ padding: "3rem", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-color)", display: "grid", gridTemplateColumns: "1.2fr 0.85fr", gap: "2.5rem", alignItems: "center", marginTop: "4rem" }}>

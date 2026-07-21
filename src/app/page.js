@@ -89,35 +89,38 @@ export default function Home() {
     handleSendDirect(promptText);
   };
 
-  // Testimonials Carousel state
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const testimonials = [
     {
       initials: "AS",
       name: "Amanda Sangma",
-      exam: "Cleared MCS Exam (Rank 12)",
+      exam: "Meghalaya Civil Services",
+      result: "Rank 12",
+      tag: "MCS Topper",
+      theme: "mcs",
+      location: "Shillong, Meghalaya",
       text: "Fynestudy completely changed my preparation. The localized Meghalaya state syllabus modules gave me a distinct edge in General Studies. The structured tests and SIAN AI counselor kept me consistent daily!"
     },
     {
       initials: "DK",
       name: "Daniel Kharbuli",
-      exam: "NEET Score 685/720",
+      exam: "NEET Medical Entrance",
+      result: "Score 685/720",
+      tag: "NEET Elite",
+      theme: "neet",
+      location: "Shillong, Meghalaya",
       text: "The NCERT Biology drills and Physics doubt-clearing sessions at the Shillong center were top-notch. I did all my Saturday mock tests on their platform and monitored my speed improvements down to the second."
     },
     {
       initials: "RL",
       name: "Rishav Lyngdoh",
-      exam: "Cleared SSC CGL (A.S.O)",
+      exam: "SSC CGL Exam",
+      result: "A.S.O Cleared",
+      tag: "SSC Master",
+      theme: "ssc",
+      location: "Shillong, Meghalaya",
       text: "Speed is everything in SSC. Learning the quantitative shortcuts and digital sum methods saved me precious minutes in the exam hall. I highly recommend their structured intensive course batches."
     }
   ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
 
   // Scroll Reveal Observer
   useEffect(() => {
@@ -199,6 +202,7 @@ export default function Home() {
       <div className="hero-glow-container">
         <div className="hero-glow-1"></div>
         <div className="hero-glow-2"></div>
+        <div className="hero-glow-3"></div>
       </div>
 
       {/* 1. HERO SECTION & BENTO DASHBOARD */}
@@ -421,8 +425,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NEW SECTION: SUCCESS STORIES TESTIMONIALS CAROUSEL */}
-      <section className="testimonials-section reveal">
+      {/* NEW SECTION: SUCCESS STORIES TESTIMONIALS GRID */}
+      <section className="testimonials-section-v2 reveal">
         <div className="container">
           <div className="section-header">
             <span className="badge badge-success" style={{ background: "rgba(16,185,129,0.1)", color: "#10b981" }}>Success Stories</span>
@@ -430,39 +434,39 @@ export default function Home() {
             <p>Read experiences from students who trained at Fynestudy and achieved top honors.</p>
           </div>
 
-          <div className="testimonial-carousel-container">
-            <div 
-              className="testimonial-track" 
-              style={{ transform: `translateX(-${activeTestimonial * 100}%)` }}
-            >
-              {testimonials.map((test, idx) => (
-                <div 
-                  key={idx} 
-                  className={`testimonial-slide ${activeTestimonial === idx ? "active" : ""}`}
-                >
-                  <div className="testimonial-card-inner">
-                    <div className="testimonial-quote-icon">“</div>
-                    <p className="testimonial-text">{test.text}</p>
-                    <div className="testimonial-author-info">
-                      <div className="author-avatar-initial">{test.initials}</div>
-                      <h4>{test.name}</h4>
-                      <p>{test.exam}</p>
-                    </div>
+          <div className="testimonials-grid">
+            {testimonials.map((test, idx) => (
+              <div 
+                key={idx} 
+                className={`testimonial-card-v2 theme-${test.theme} hover-glow`}
+              >
+                <div className="card-badge-row">
+                  <span className="exam-badge">{test.tag}</span>
+                  <span className="verified-badge">
+                    <CheckCircle size={12} /> Verified Student
+                  </span>
+                </div>
+                
+                <div className="achievement-box">
+                  <div className="achievement-rank">{test.result}</div>
+                  <div className="achievement-label">{test.exam}</div>
+                </div>
+
+                <p className="testimonial-quote">
+                  {test.text}
+                </p>
+
+                <div className="testimonial-divider"></div>
+
+                <div className="testimonial-user-profile">
+                  <div className="avatar-wrapper">{test.initials}</div>
+                  <div className="user-details">
+                    <h4>{test.name}</h4>
+                    <p>{test.location}</p>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="carousel-dots">
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveTestimonial(idx)}
-                  className={`carousel-dot ${activeTestimonial === idx ? "active" : ""}`}
-                  aria-label={`Go to testimonial slide ${idx + 1}`}
-                ></button>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
