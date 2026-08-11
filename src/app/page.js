@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import "./hero-carousel.css";
 import { 
   BookOpen, 
   Award, 
@@ -16,10 +17,58 @@ import {
   Minus, 
   ArrowUpRight,
   Search,
-  CheckCircle
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 export default function Home() {
+  // Hero Carousel State
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  
+  const heroSlides = [
+    {
+      badge: "Beyond Academics",
+      title: "Redefining Competitive Exam Preparation",
+      desc: "Unlock your potential with premium coaching for MCS, SSC, and NEET. Get structured daily practice, expert syllabus coverage, and your personal AI study companion.",
+      icon: <Sparkles size={16} />,
+      image: "/banners/banner_general.png"
+    },
+    {
+      badge: "Civil Services",
+      title: "Master MCS Prelims & Mains",
+      desc: "Comprehensive coaching covering Meghalaya-specific topics, General Studies, and structured Mains answer writing feedback.",
+      icon: <Award size={16} />,
+      image: "/banners/banner_mcs.png"
+    },
+    {
+      badge: "Medical Entrance",
+      title: "NEET Preparation Academy",
+      desc: "Focus on high-yielding Biology, Physics, and Chemistry syllabus with custom doubt clearance and regular assessments.",
+      icon: <CheckCircle2 size={16} />,
+      image: "/banners/banner_neet.png"
+    },
+    {
+      badge: "Government Exams",
+      title: "SSC Coaching Program",
+      desc: "Learn shortcuts and time-management skills for SSC CGL & CHSL with our intensive training batches.",
+      icon: <Clock size={16} />,
+      image: "/banners/banner_ssc.png"
+    }
+  ];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, heroSlides.length]);
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
+
   // FAQ accordion state
   const [activeFaq, setActiveFaq] = useState(null);
   const [faqSearch, setFaqSearch] = useState("");
@@ -207,16 +256,55 @@ export default function Home() {
 
       {/* 1. HERO SECTION & BENTO DASHBOARD */}
       <section className="hero-section">
-        {/* Centered Hero Header */}
-        <div className="hero-section-centered">
-          <span className="hero-badge reveal-item delay-1">
-            <Sparkles size={16} /> Beyond Academics
-          </span>
-          <h1 className="reveal-item delay-2">Redefining Competitive Exam Preparation</h1>
-          <p className="reveal-item delay-3">
-            Unlock your potential with premium coaching for <strong>MCS</strong>, <strong>SSC</strong>, and <strong>NEET</strong>. Get structured daily practice, expert syllabus coverage, and your personal AI study companion.
-          </p>
-          <div className="hero-ctas-centered reveal-item delay-4">
+        {/* Centered Hero Header - Replaced with Dynamic Carousel */}
+        <div 
+          className="hero-section-centered reveal-item delay-1" 
+          style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="hero-carousel-container has-banners">
+            {heroSlides.map((slide, idx) => (
+              <div 
+                key={idx} 
+                className={`hero-slide ${idx === currentSlide ? 'active' : 'exit'}`}
+                style={{ backgroundImage: `url(${slide.image})` }}
+              >
+                <div className="slide-overlay"></div>
+                <div className="slide-content-wrapper">
+                  <div className="slide-badge">
+                    {slide.icon} {slide.badge}
+                  </div>
+                  <h1 className="slide-title">{slide.title}</h1>
+                  <p className="slide-desc">{slide.desc}</p>
+                </div>
+              </div>
+            ))}
+            
+            {/* Carousel Navigation */}
+            <div className="carousel-nav">
+              <button className="carousel-arrow" onClick={prevSlide} aria-label="Previous slide">
+                <ChevronLeft size={18} />
+              </button>
+              
+              <div className="carousel-dots">
+                {heroSlides.map((_, idx) => (
+                  <button 
+                    key={idx}
+                    className={`carousel-dot ${idx === currentSlide ? 'active' : ''}`}
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
+              
+              <button className="carousel-arrow" onClick={nextSlide} aria-label="Next slide">
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+          
+          <div className="hero-ctas-centered reveal-item delay-4" style={{ marginTop: '2.5rem' }}>
             <Link href="/courses" className="btn btn-primary">
               Explore Courses <ArrowRight size={18} />
             </Link>

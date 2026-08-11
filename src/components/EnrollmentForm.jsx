@@ -15,6 +15,7 @@ export default function EnrollmentForm({ defaultCourse = "" }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [referenceId, setReferenceId] = useState("");
 
   const validate = () => {
     let tempErrors = {};
@@ -61,6 +62,7 @@ export default function EnrollmentForm({ defaultCourse = "" }) {
       });
       const data = await response.json();
       if (response.ok && data.success) {
+        setReferenceId(`FYNE-${Math.floor(100000 + Math.random() * 900000)}`);
         setSubmitSuccess(true);
       } else {
         setErrors((prev) => ({ 
@@ -92,7 +94,7 @@ export default function EnrollmentForm({ defaultCourse = "" }) {
           <ul>
             <li><strong>Selected Course:</strong> {formData.course.toUpperCase()}</li>
             <li><strong>Date:</strong> {new Date().toLocaleDateString()}</li>
-            <li><strong>Reference ID:</strong> FYNE-{Math.floor(100000 + Math.random() * 900000)}</li>
+            <li><strong>Reference ID:</strong> {referenceId}</li>
           </ul>
         </div>
         <button

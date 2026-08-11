@@ -137,7 +137,7 @@ export default function CourseCatalog() {
                 <p className="showcase-desc">{filteredCourses[0].desc}</p>
                 
                 <div className="showcase-features-container">
-                  <h4 className="features-title">What you'll learn & get:</h4>
+                  <h4 className="features-title">What you&apos;ll learn &amp; get:</h4>
                   <ul className="showcase-features-list">
                     {filteredCourses[0].features.map((feat, idx) => (
                       <li key={idx}>
